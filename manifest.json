@@ -6,8 +6,8 @@
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
-    "background_color": "#050506",
-    "theme_color": "#050506",
+    "background_color": "#0a1a86",
+    "theme_color": "#0a1a86",
     "lang": "en",
     "dir": "ltr",
     "categories": ["portfolio", "developer", "technology"],
@@ -26,7 +26,7 @@
     ],
     "shortcuts": [
         { "name": "About Me", "short_name": "About", "url": "/#about", "icons": [{ "src": "logo-192.png", "sizes": "192x192" }] },
-        { "name": "Skills", "short_name": "Skills", "url": "/#skills", "icons": [{ "src": "logo-192.png", "sizes": "192x192" }] },
+        { "name": "What I build", "short_name": "Work", "url": "/#windows", "icons": [{ "src": "logo-192.png", "sizes": "192x192" }] },
         { "name": "Contact", "short_name": "Contact", "url": "/#contact", "icons": [{ "src": "logo-192.png", "sizes": "192x192" }] }
     ]
 }

@@ -3,35 +3,33 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#050506">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a1a86">
 
-    <title>Saad — Software Developer & Engineer</title>
+    <title>Saad Hwareen — Software Developer &amp; Engineer</title>
     <meta name="description"
         content="Saad Hwareen — Software Developer & Engineer building Windows software, mobile apps, and websites — clean, fast, and reliable.">
     <meta name="author" content="Saad Hwareen">
-    <meta name="keywords"
-        content="Saad, Saad Hwareen, Full Stack Developer, Software Engineer, Web Developer, React, Node.js, WebGL, Three.js, Reverse Engineering">
     <link rel="canonical" href="https://sa3d95.online/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Saad — Software Developer & Engineer">
+    <meta property="og:title" content="Saad Hwareen — Software Developer &amp; Engineer">
     <meta property="og:description"
         content="Building Windows software, mobile apps, and websites — clean, fast, and reliable.">
     <meta property="og:image" content="https://sa3d95.online/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Saad — chrome emblem logo">
+    <meta property="og:image:alt" content="The SAAD emblem raised in steel pins on a cobalt wall">
     <meta property="og:url" content="https://sa3d95.online/">
     <meta property="og:site_name" content="Saad">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Saad — Software Developer & Engineer">
+    <meta name="twitter:title" content="Saad Hwareen — Software Developer &amp; Engineer">
     <meta name="twitter:description"
         content="Building Windows software, mobile apps, and websites — clean, fast, and reliable.">
     <meta name="twitter:image" content="https://sa3d95.online/og-image.jpg">
-    <meta name="twitter:image:alt" content="Saad — chrome emblem logo">
+    <meta name="twitter:image:alt" content="The SAAD emblem raised in steel pins on a cobalt wall">
 
     <!-- Icons / PWA -->
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -39,34 +37,14 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Font, styles and the 3D wall (all served from this site) -->
+    <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-
-    <!-- Without JavaScript: drop the preloader and show all content -->
-    <noscript>
-        <style>
-            #preloader { display: none !important; }
-            .reveal { opacity: 1 !important; transform: none !important; }
-            .hero-fallback { display: block !important; }
-        </style>
-    </noscript>
-
-    <!-- 3D engine (ES modules via CDN — no build step required) -->
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
-            "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.mjs"
-        }
-    }
-    </script>
+    <link rel="modulepreload" href="js/pins.js">
+    <link rel="modulepreload" href="js/shapes.js">
+    <link rel="modulepreload" href="js/shape-data.js">
+    <link rel="modulepreload" href="js/lib/three.js">
+    <noscript><style>section { min-height: 0 !important; padding-block: 110px !important } section.first { min-height: 100svh !important; background: url(wall.jpg) 72% center / cover }</style></noscript>
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -76,7 +54,7 @@
         "name": "Saad Hwareen",
         "alternateName": "Saad",
         "url": "https://sa3d95.online",
-        "image": "https://sa3d95.online/saad.webp",
+        "image": "https://sa3d95.online/logo.png",
         "jobTitle": "Software Developer & Engineer",
         "sameAs": [
             "https://github.com/s3d95",
@@ -92,200 +70,110 @@
 </head>
 
 <body>
-    <!-- ===== Preloader ===== -->
-    <div id="preloader" aria-hidden="true">
-        <div class="loader-content">
-            <div class="loader-ring">
-                <img src="logo-192.webp" alt="" class="loader-logo" width="48" height="48">
-            </div>
-            <div class="loader-bar"><div class="loader-progress"></div></div>
-            <div class="loader-text"><span id="loader-percent">0</span>% — INITIALIZING ENVIRONMENT</div>
-        </div>
-    </div>
+    <a class="skip" href="#windows">Skip to content</a>
+    <canvas id="wall" aria-hidden="true"></canvas>
 
-    <!-- ===== Global layers ===== -->
-    <canvas id="scene-canvas" aria-hidden="true"></canvas>
-    <div class="grid-overlay" aria-hidden="true"></div>
-    <div class="noise-overlay" aria-hidden="true"></div>
-    <div class="vignette" aria-hidden="true"></div>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
-
-    <!-- ===== Navigation ===== -->
-    <header class="nav" id="nav">
-        <div class="nav-inner">
-            <a href="#hero" class="nav-logo" aria-label="Saad — home">
-                <img src="logo-192.webp" alt="" width="38" height="38">
-                <span>SAAD</span>
-            </a>
-            <a href="https://sa3d95.xyz" target="_blank" rel="noopener noreferrer" class="nav-cta magnetic">
-                <i class="fas fa-vault" aria-hidden="true"></i><span>Vault</span>
-            </a>
-        </div>
+    <header class="top">
+        <a class="brand" href="#hero" aria-label="Saad, back to top">
+            <img src="logo-192.webp" alt="" width="40" height="40">Saad
+        </a>
+        <nav aria-label="Main">
+            <a class="wide" href="#windows">What I build</a>
+            <a class="wide" href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a class="vault" href="https://sa3d95.xyz" target="_blank" rel="noopener noreferrer">Vault</a>
+        </nav>
     </header>
 
     <main>
-        <!-- ===== Hero ===== -->
-        <section id="hero" class="hero">
-            <div class="hero-bottom">
-                <h1 class="hero-heading chrome-text reveal">Hi, I'm Saad.<br>I build software.</h1>
-                <p class="hero-tagline reveal delay-1">
-                    Windows software, mobile apps, websites — and pretty much anything else.
-                </p>
-                <div class="hero-actions reveal delay-2">
-                    <div class="magnetic-wrap">
-                        <a href="https://sa3d95.xyz" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-primary magnetic hover-target">
-                            <i class="fas fa-vault" aria-hidden="true"></i> Visit Vault
-                        </a>
-                    </div>
-                    <div class="magnetic-wrap">
-                        <a href="https://github.com/s3d95" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-ghost magnetic hover-target">
-                            <i class="fab fa-github" aria-hidden="true"></i> View GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Static fallback if WebGL is unavailable -->
-            <img src="logo.png" alt="Saad emblem" class="hero-fallback" width="512" height="512" hidden>
-        </section>
-
-        <!-- ===== About ===== -->
-        <section id="about" class="section">
-            <div class="container">
-                <div class="section-head reveal">
-                    <h2 class="section-title">A bit<br><span class="chrome-text">about me.</span></h2>
-                </div>
-
-                <div class="about-top">
-                    <div class="about-terminal reveal">
-                        <div class="terminal-window">
-                            <div class="terminal-header">
-                                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                                <span class="terminal-title">saad@root-sys: ~</span>
-                            </div>
-                            <div class="terminal-body" id="terminal-body" aria-hidden="true"></div>
-                            <p class="sr-only">whoami: Saad Hwareen, software developer — Windows apps, mobile apps and websites. Open to work.</p>
-                        </div>
-                    </div>
-
-                    <div class="about-photo reveal delay-1">
-                        <div class="portrait-circle tilt-3d">
-                            <picture>
-                                <source srcset="saad.webp" type="image/webp">
-                                <img src="saad.png" alt="Portrait of Saad Hwareen" width="560" height="560"
-                                    loading="lazy" decoding="async">
-                            </picture>
-                        </div>
-                        <div class="portrait-tag"><span class="status-dot"></span> Available for work</div>
-                    </div>
-                </div>
-
-                <div class="about-text reveal delay-1">
-                    <p class="lead">
-                        I'm a software developer who likes building things that are
-                        simple, fast, and easy to use.
-                    </p>
-                    <p class="muted">
-                        From Windows software to mobile apps to websites, I build across
-                        platforms — front to back. I care about clean code and software
-                        that just works.
-                    </p>
+        <section id="hero" class="first" data-chapter="hero">
+            <div class="copy">
+                <h1>Saad Hwareen builds software.</h1>
+                <p>Windows software, mobile apps, websites, and pretty much anything else.</p>
+                <div class="go">
+                    <a class="btn" href="https://sa3d95.xyz" target="_blank" rel="noopener noreferrer">Visit Vault</a>
+                    <a class="btn quiet" href="https://github.com/s3d95" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>View GitHub</a>
                 </div>
             </div>
         </section>
 
-        <!-- ===== Skills ===== -->
-        <section id="skills" class="section">
-            <div class="marquee" aria-hidden="true">
-                <div class="marquee-track">
-                    <span>FULL-STACK DEVELOPMENT • WEB APPS • CLEAN CODE • FAST WEBSITES • </span>
-                    <span>FULL-STACK DEVELOPMENT • WEB APPS • CLEAN CODE • FAST WEBSITES • </span>
-                </div>
-            </div>
-
-            <div class="container">
-                <div class="section-head reveal">
-                    <h2 class="section-title">What I<br><span class="chrome-text">work with.</span></h2>
-                </div>
-
-                <div class="skills-grid">
-                    <article class="skill-card glass tilt-3d hover-target reveal">
-                        <div class="skill-icon"><i class="fab fa-react" aria-hidden="true"></i></div>
-                        <h3>Front-End</h3>
-                        <p>The part people see — clean, responsive, and quick to load.</p>
-                        <ul class="tag-list">
-                            <li>React</li><li>Next.js</li><li>WebGL</li><li>Three.js</li>
-                        </ul>
-                    </article>
-
-                    <article class="skill-card glass tilt-3d hover-target reveal delay-1">
-                        <div class="skill-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></div>
-                        <h3>Back-End</h3>
-                        <p>APIs, servers, and databases that stay fast and reliable.</p>
-                        <ul class="tag-list">
-                            <li>Node.js</li><li>C++</li><li>APIs</li><li>Databases</li>
-                        </ul>
-                    </article>
-
-                    <article class="skill-card glass tilt-3d hover-target reveal delay-2">
-                        <div class="skill-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
-                        <h3>Security</h3>
-                        <p>Finding weak spots and keeping apps and data safe.</p>
-                        <ul class="tag-list">
-                            <li>Reverse Eng.</li><li>Networking</li><li>Hardening</li>
-                        </ul>
-                    </article>
-                </div>
+        <section id="windows" data-chapter="windows" class="right">
+            <div class="copy">
+                <h2>Windows software</h2>
+                <p>Desktop programs that start fast, stay light and just work.</p>
             </div>
         </section>
 
-        <!-- ===== Contact ===== -->
-        <section id="contact" class="section section-contact">
-            <div class="container text-center">
-                <div class="section-head reveal">
-                    <h2 class="section-title chrome-text">Get in touch.</h2>
-                    <p class="section-sub center">
-                        Got a project in mind, or just want to say hi? You'll find me here.
-                    </p>
-                </div>
-
-                <div class="contact-grid">
-                    <a href="https://discord.com/users/498133108118519839" target="_blank" rel="noopener noreferrer"
-                        class="contact-card glass tilt-3d hover-target reveal">
-                        <i class="fab fa-discord" aria-hidden="true"></i>
-                        <h3>Discord</h3>
-                        <span class="contact-link">Connect <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </a>
-                    <a href="https://www.instagram.com/saad_hwareen/" target="_blank" rel="noopener noreferrer"
-                        class="contact-card glass tilt-3d hover-target reveal delay-1">
-                        <i class="fab fa-instagram" aria-hidden="true"></i>
-                        <h3>Instagram</h3>
-                        <span class="contact-link">Follow <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </a>
-                    <a href="https://www.facebook.com/s3d95/" target="_blank" rel="noopener noreferrer"
-                        class="contact-card glass tilt-3d hover-target reveal delay-2">
-                        <i class="fab fa-facebook" aria-hidden="true"></i>
-                        <h3>Facebook</h3>
-                        <span class="contact-link">Connect <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </a>
-                </div>
+        <section id="mobile" data-chapter="mobile">
+            <div class="copy">
+                <h2>Mobile apps</h2>
+                <p>Simple, fast and easy to use, on the screen people carry everywhere.</p>
             </div>
+        </section>
+
+        <section id="web" data-chapter="web" class="right">
+            <div class="copy">
+                <h2>Websites</h2>
+                <p>The part people see: clean, responsive and quick to load.</p>
+                <p>You are using one now. This wall is <strong id="pin-count">thousands of</strong> metal pins, each one moving live on your graphics card.</p>
+                <ul class="stack" aria-label="Works with"><li>React</li><li>Next.js</li><li>Three.js</li><li>WebGL</li></ul>
+            </div>
+        </section>
+
+        <section id="backend" data-chapter="backend">
+            <div class="copy">
+                <h2>Back end</h2>
+                <p>APIs, servers and databases that stay fast and reliable.</p>
+                <ul class="stack" aria-label="Works with"><li>Node.js</li><li>C++</li><li>APIs</li><li>Databases</li></ul>
+            </div>
+        </section>
+
+        <section id="security" data-chapter="security" class="right">
+            <div class="copy">
+                <h2>Security</h2>
+                <p>Finding the weak spots, and keeping apps and data safe.</p>
+                <ul class="stack" aria-label="Works with"><li>Reverse engineering</li><li>Networking</li><li>Hardening</li></ul>
+            </div>
+        </section>
+
+        <section id="about" data-chapter="about">
+            <div class="copy">
+                <h2>Simple, fast, easy to use</h2>
+                <p>That is how I like software, so that is how I build it. I'm Saad, a software developer working across platforms, front to back, from Windows to mobile to the web.</p>
+                <p>I care about clean code and software that just works.</p>
+                <p class="open">Available for work</p>
+            </div>
+        </section>
+
+        <section id="contact" class="right last" data-chapter="contact">
+            <div class="copy">
+                <h2>Say hello</h2>
+                <p>Got a project in mind, or just want to talk? You'll find me here.</p>
+                <ul class="links">
+                    <li><a data-pin="discord" href="https://discord.com/users/498133108118519839" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-3.2V10.5L6.3 20 4 17.7l9.5-9.5H7z"/></svg></a></li>
+                    <li><a data-pin="instagram" href="https://www.instagram.com/saad_hwareen/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-3.2V10.5L6.3 20 4 17.7l9.5-9.5H7z"/></svg></a></li>
+                    <li><a data-pin="facebook" href="https://www.facebook.com/s3d95/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-3.2V10.5L6.3 20 4 17.7l9.5-9.5H7z"/></svg></a></li>
+                    <li><a data-pin="github" href="https://github.com/s3d95" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-3.2V10.5L6.3 20 4 17.7l9.5-9.5H7z"/></svg></a></li>
+                </ul>
+            </div>
+            <footer class="foot"><p>© <span id="year">2026</span> Saad. All rights reserved.</p></footer>
         </section>
     </main>
 
-    <!-- ===== Footer ===== -->
-    <footer class="footer">
-        <div class="container footer-inner">
-            <a href="#hero" class="footer-logo hover-target" aria-label="Saad — back to top">
-                <img src="logo-192.webp" alt="" width="40" height="40" loading="lazy">
-                <span>SAAD</span>
-            </a>
-            <p class="footer-tagline">Made by <strong>Saad</strong></p>
-            <p class="footer-copy">© <span id="year">2026</span> Saad. All rights reserved.</p>
-        </div>
-    </footer>
+    <nav class="rail" aria-label="Chapters">
+        <a href="#hero"><span>Start</span></a>
+        <a href="#windows"><span>Windows software</span></a>
+        <a href="#mobile"><span>Mobile apps</span></a>
+        <a href="#web"><span>Websites</span></a>
+        <a href="#backend"><span>Back end</span></a>
+        <a href="#security"><span>Security</span></a>
+        <a href="#about"><span>About</span></a>
+        <a href="#contact"><span>Contact</span></a>
+    </nav>
+    <button id="pause" type="button" aria-label="Pause motion" aria-pressed="false" title="Pause motion" hidden>
+        <svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+    </button>
 
     <script type="module" src="js/app.js"></script>
 </body>
