@@ -40,13 +40,15 @@ svg { display: block; fill: currentColor; }
 .top { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px var(--gutter); }
 .top::before { content: ''; position: absolute; inset: 0 0 -36px; z-index: -1; pointer-events: none; background: linear-gradient(var(--page), transparent); opacity: .6; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-stretch: 118%; font-size: 1.125rem; }
-.brand img { width: 40px; height: 40px; }
+.brand { perspective: 300px; }
+.brand img { width: 56px; height: 56px; margin-block: -6px; transition: transform .6s cubic-bezier(.2, .9, .3, 1.5); }
+.brand:hover img { transform: rotateY(28deg) rotateX(-14deg) scale(1.08); }
 .top nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); font-weight: 600; font-size: .9375rem; }
-.top nav a:not(.vault) { padding: 12px 0; text-underline-offset: 6px; text-decoration: underline transparent; transition: text-decoration-color .2s; }
-.top nav a:not(.vault):hover { text-decoration-color: currentColor; }
-.vault { padding: 11px 20px; border-radius: 10px; background: #fff; color: #12141a; transition: transform .25s cubic-bezier(.2, .9, .3, 1.4), box-shadow .25s; box-shadow: 0 3px 0 rgba(0, 0, 0, .28); }
-.vault:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(0, 0, 0, .28); }
-.vault:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .28); }
+.top nav a:not(.cta) { padding: 12px 0; text-underline-offset: 6px; text-decoration: underline transparent; transition: text-decoration-color .2s; }
+.top nav a:not(.cta):hover { text-decoration-color: currentColor; }
+.cta { padding: 11px 20px; border-radius: 10px; background: #fff; color: #12141a; transition: transform .25s cubic-bezier(.2, .9, .3, 1.4), box-shadow .25s; box-shadow: 0 3px 0 rgba(0, 0, 0, .28); }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(0, 0, 0, .28); }
+.cta:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .28); }
 
 /* ---------- Chapters ---------- */
 main { position: relative; z-index: 1; }
