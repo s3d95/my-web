@@ -82,6 +82,7 @@ h2 { font-size: clamp(2.5rem, min(5vw, 10svh), 5.2rem); }
 .btn svg { width: 20px; height: 20px; }
 
 .open { display: inline-flex; align-items: center; gap: 12px; margin-top: 2rem; font-weight: 700; }
+.go .open { margin-top: 0; }
 .open::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ff9a62 35%, #ff5a1f 70%); }
 
 /* ---------- Contact ---------- */
